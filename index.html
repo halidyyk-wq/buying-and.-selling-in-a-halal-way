@@ -1,0 +1,971 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>موقع بيع بالإسلام | تجارة آمنة وموثوقة</title>
+    <!-- خطوط وأيقونات مريحة للعين -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* الألوان الأساسية المريحة للعين */
+        :root {
+            --primary-color: #0D5C3A; /* أخضر زمردي إسلامي مريح */
+            --primary-light: #2E7D32;
+            --accent-color: #D4AF37; /* ذهبي دافئ */
+            --bg-light: #F9F8F3; /* بيج كريمي هادئ ومريح للعين */
+            --card-bg: #ffffff;
+            --text-dark: #2C3E2E;
+            --text-muted: #5C6E5E;
+            --danger: #C62828;
+            --success: #2E7D32;
+            --border-color: #E2E8F0;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            direction: rtl;
+            text-align: right;
+            line-height: 1.6;
+        }
+
+        /* شريط الإعلانات */
+        .top-banner {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 8px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            border-bottom: 3px solid var(--accent-color);
+        }
+
+        /* الهيدر */
+        .main-header {
+            background-color: var(--card-bg);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            padding: 15px 20px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .logo-icon {
+            font-size: 2rem;
+            color: var(--primary-color);
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .logo small {
+            color: var(--text-muted);
+            display: block;
+            font-size: 0.75rem;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 10px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: var(--text-dark);
+            font-weight: 600;
+            padding: 8px 14px;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+            font-size: 0.9rem;
+            cursor: pointer;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            background-color: var(--primary-color);
+            color: #fff;
+        }
+
+        /* شريط البحث */
+        .search-bar-section {
+            background-color: #EBF2ED;
+            padding: 15px;
+        }
+
+        .search-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            gap: 12px;
+        }
+
+        .search-box {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-box i {
+            position: absolute;
+            right: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 45px 12px 15px;
+            border: 1px solid #C8D6C9;
+            border-radius: 8px;
+            outline: none;
+            font-size: 1rem;
+        }
+
+        select {
+            padding: 12px;
+            border-radius: 8px;
+            border: 1px solid #C8D6C9;
+            background-color: #fff;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* الحاوية الرئيسية */
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 15px;
+            min-height: 70vh;
+        }
+
+        .welcome-box {
+            background: linear-gradient(135deg, var(--primary-color), var(--primary-light));
+            color: #fff;
+            padding: 20px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            border-right: 5px solid var(--accent-color);
+        }
+
+        .welcome-box h2 {
+            font-size: 1.4rem;
+            margin-bottom: 5px;
+        }
+
+        .section-title {
+            margin-bottom: 20px;
+            color: var(--primary-color);
+            border-bottom: 2px solid var(--accent-color);
+            padding-bottom: 8px;
+            display: inline-block;
+            font-size: 1.25rem;
+        }
+
+        /* شبكة المنتجات */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+        }
+
+        .product-card {
+            background-color: var(--card-bg);
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.07);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #E2E8F0;
+        }
+
+        .product-info {
+            padding: 15px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .badge-tag {
+            align-self: flex-start;
+            font-size: 0.75rem;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-weight: 600;
+            background-color: #EBF2ED;
+            color: var(--primary-color);
+        }
+
+        .product-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+
+        .product-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            height: 40px;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .product-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: auto;
+        }
+
+        .price {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .seller-info {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* الأزرار */
+        .btn {
+            padding: 10px 16px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            transition: background 0.3s;
+        }
+
+        .btn-primary { background-color: var(--primary-color); color: #fff; }
+        .btn-primary:hover { background-color: var(--primary-light); }
+        .btn-success { background-color: #2E7D32; color: #fff; }
+        .btn-success:hover { background-color: #1B5E20; }
+        .btn-danger { background-color: var(--danger); color: #fff; }
+        .btn-danger:hover { background-color: #B71C1C; }
+        .btn-full { width: 100%; }
+
+        /* النماذج */
+        .form-card {
+            background-color: var(--card-bg);
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .form-notice {
+            background-color: #FFF8E1;
+            border-right: 4px solid #FFB300;
+            padding: 12px;
+            border-radius: 6px;
+            margin-bottom: 20px;
+            font-size: 0.85rem;
+        }
+
+        .form-group {
+            margin-bottom: 15px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .form-group input, .form-group textarea, .form-group select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            outline: none;
+            font-size: 0.95rem;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .required { color: var(--danger); }
+
+        /* قسم المشرف والإحصائيات */
+        .admin-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .stats-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+
+        .stat-card {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+        }
+
+        .stat-card.pending {
+            border-right: 4px solid var(--accent-color);
+        }
+
+        .stat-card i { font-size: 2rem; color: var(--primary-color); margin-bottom: 10px; }
+        .stat-card h4 { color: var(--text-muted); font-size: 0.9rem; }
+        .stat-card p { font-size: 1.5rem; font-weight: 700; color: var(--primary-color); }
+
+        .admin-add-box {
+            margin-bottom: 30px;
+            max-width: 100%;
+            border: 1px dashed var(--primary-color);
+        }
+
+        /* النوافذ المنبثقة (Modal) */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 200;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 25px;
+            border-radius: 12px;
+            width: 90%;
+            max-width: 500px;
+            position: relative;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .close-btn {
+            position: absolute;
+            left: 15px;
+            top: 15px;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .error-text { color: var(--danger); font-size: 0.85rem; margin-top: 5px; }
+
+        /* الفوتر */
+        footer {
+            background-color: var(--primary-color);
+            color: #fff;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+            border-top: 4px solid var(--accent-color);
+        }
+
+        /* التحكم بالتبديل */
+        .hidden-section { display: none !important; }
+        .active-section { display: block !important; }
+
+        @media (max-width: 768px) {
+            .form-row { grid-template-columns: 1fr; }
+            .header-container { justify-content: center; text-align: center; }
+            .nav-links { width: 100%; justify-content: center; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- شريط الإعلانات العلوي -->
+    <div class="top-banner">
+        ✨ موقع بيع بالإسلام - تجارة آمنة وموثوقة على ضوابط الشريعة الإسلامية
+    </div>
+
+    <!-- الهيدر (رأس الصفحة) -->
+    <header class="main-header">
+        <div class="header-container">
+            <div class="logo">
+                <i class="fa-solid fa-scale-balanced logo-icon"></i>
+                <div>
+                    <h1>بيع بالإسلام</h1>
+                    <small>إشراف وتوصيل مباشر موثوق</small>
+                </div>
+            </div>
+            <nav class="nav-links">
+                <a onclick="showSection('home-section')" id="nav-home" class="active"><i class="fa-solid fa-house"></i> الرئيسية</a>
+                <a onclick="showSection('add-product-section')" id="nav-add"><i class="fa-solid fa-plus"></i> عرض منتج للبيع</a>
+                <a onclick="openAdminModal()" id="nav-admin"><i class="fa-solid fa-user-tie"></i> لوحة المشرف</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- شريط البحث والتصفية -->
+    <section class="search-bar-section" id="search-section">
+        <div class="search-container">
+            <div class="search-box">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="searchInput" oninput="filterProducts()" placeholder="ابحث عن المنتج المطلوب وسيتم عرضه إن وجد">
+            </div>
+            <select id="categoryFilter" onchange="filterProducts()">
+                <option value="الكل">كل الأقسام</option>
+                <option value="تمور وأغذية حلال">تمور وأغذية حلال</option>
+                <option value="ملابس ومستلزمات والآت">ملابس ومستلزمات</option>
+                <option value="كتب ومصاحف">كتب ومصاحف</option>
+                <option value="سلع منزلية ومنوعة">سلع منزلية ومنوعة</option>
+            </select>
+        </div>
+    </section>
+
+    <!-- محتوى الصفحة الرئيسي -->
+    <main class="container">
+
+        <!-- 1. قسم الرئيسية (عرض المنتجات) -->
+        <section id="home-section" class="active-section">
+            <div class="welcome-box">
+                <h2>أهلاً بكم في موقع "بيع بالإسلام" 🌸</h2>
+                <p>جميع المعاملات تتم بصدق وأمانة، والتوصيل مباشر عبر المشرف لضمان سلامة البيع والرضا التام.</p>
+            </div>
+
+            <h3 class="section-title"><i class="fa-solid fa-store"></i> المنتجات المعروضة</h3>
+            <div class="products-grid" id="productsGrid">
+                <!-- المنتجات تظهر هنا تلقائياً -->
+            </div>
+        </section>
+
+        <!-- 2. قسم إضافة منتج للمستخدمين -->
+        <section id="add-product-section" class="hidden-section">
+            <div class="form-card">
+                <h3 class="section-title"><i class="fa-solid fa-plus-circle"></i> عرض منتجك للبيع</h3>
+                <div class="form-notice">
+                    📌 <strong> تنبيه مهم وإداري:</strong> المنتج لن يظهر في الموقع مباشرة، بل سيتم مراجعته من قبل المشرف للتأكد من خلوه من المحرمات والوصف الدقيق، ثم يوافق عليه وينشره.
+                </div>
+                <form id="productForm" onsubmit="submitProduct(event)">
+                    <div class="form-group">
+                        <label>اسم المنتج <span class="required">*</span></label>
+                        <input type="text" id="pTitle" required placeholder="مثال: عسل سدر يمني أصلي 1 كيلو">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>السعر (ر.س) <span class="required">*</span></label>
+                            <input type="number" id="pPrice" required placeholder="السعر">
+                        </div>
+                        <div class="form-group">
+                            <label>القسم <span class="required">*</span></label>
+                            <select id="pCategory" required>
+                                <option value="تمور وأغذية حلال">تمور وأغذية حلال</option>
+                                <option value="ملابس ومستلزمات وآلات">ملابس ومستلزمات</option>
+                                <option value="كتب ومصاحف">كتب ومصاحف</option>
+                                <option value="سلع منزلية ومنوعة">سلع منزلية ومنوعة</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>رابط صورة المنتج (اختياري)</label>
+                        <input type="url" id="pImage" placeholder="رابط صورة المنتج (الزامي لأجل عرض المنتج بوضوح وعدم غش المشتري بالسلعة)">
+                    </div>
+                    <div class="form-group">
+                        <label>وصف المنتج بأمانة وصدق <span class="required">*</span></label>
+                        <textarea id="pDesc" rows="4" required placeholder="اكتب تفاصيل المنتج وعيوبه إن وجدت بصدق..."></textarea>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>اسمك الكريم (البائع) <span class="required">*</span></label>
+                            <input type="text" id="pSeller" required placeholder="اسمك">
+                        </div>
+                        <div class="form-group">
+                            <label>رقم هاتفك للتواصل <span class="required">*</span></label>
+                            <input type="tel" id="pPhone" required placeholder="رقم الهاتف">
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-full"><i class="fa-solid fa-paper-plane"></i> إرسال المنتج للمراجعة</button>
+                </form>
+            </div>
+        </section>
+
+        <!-- 3. قسم المشرف (لوحة التحكم) -->
+        <section id="admin-section" class="hidden-section">
+            <div class="admin-header">
+                <h3><i class="fa-solid fa-user-shield"></i> لوحة تحكم المشرف (أنت)</h3>
+                <button class="btn btn-danger" onclick="logoutAdmin()"><i class="fa-solid fa-right-from-bracket"></i> تسجيل الخروج</button>
+            </div>
+
+            <!-- بطاقات الإحصائيات -->
+            <div class="stats-cards">
+                <div class="stat-card">
+                    <i class="fa-solid fa-circle-check"></i>
+                    <h4>المنتجات المنشورة</h4>
+                    <p id="statApproved">0</p>
+                </div>
+                <div class="stat-card pending">
+                    <i class="fa-solid fa-hourglass-half" style="color:var(--accent-color)"></i>
+                    <h4>بانتظار موافقتك</h4>
+                    <p id="statPending" style="color:var(--accent-color)">0</p>
+                </div>
+            </div>
+
+            <!-- نموذج إضافة منتج سريع من المشرف -->
+            <div class="form-card admin-add-box">
+                <h4 style="margin-bottom:15px; color:var(--primary-color);"><i class="fa-solid fa-plus"></i> إضافة منتج جديد منك مباشرة (يُنشر فوراً)</h4>
+                <form id="adminProductForm" onsubmit="adminAddProduct(event)">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>اسم المنتج <span class="required">*</span></label>
+                            <input type="text" id="apTitle" required>
+                        </div>
+                        <div class="form-group">
+                            <label>السعر (ر.س) <span class="required">*</span></label>
+                            <input type="number" id="apPrice" required>
+                        </div>
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label>القسم</label>
+                            <select id="apCategory" required>
+                                <option value="تمور وأغذية حلال">تمور وأغذية حلال</option>
+                                <option value="ملابس ومستلزمات وآلات">ملابس ومستلزمات</option>
+                                <option value="كتب ومصاحف">كتب ومصاحف</option>
+                                <option value="سلع منزلية ومنوعة">سلع منزلية ومنوعة</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label>رابط الصورة</label>
+                            <input type="url" id="apImage">
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>الوصف</label>
+                        <textarea id="apDesc" rows="2" required></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-success btn-full"><i class="fa-solid fa-check-double"></i> نشر المنتج فوراً</button>
+                </form>
+            </div>
+
+            <h3 class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> منتجات معلقة تنتظر مراجعتك</h3>
+            <div class="products-grid" id="pendingProductsGrid">
+                <!-- المنتجات المعلقة تظهر هنا -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- نافذة تسجيل دخول المشرف -->
+    <div class="modal" id="adminLoginModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeAdminModal()">&times;</span>
+            <h3><i class="fa-solid fa-lock"></i> تسجيل دخول المشرف</h3>
+            <p style="font-size:0.85rem; color:#666; margin-bottom:15px;">الرجاء إدخال كلمة المرور الخاصة بك للوصول للوحة التحكم:</p>
+            <div class="form-group">
+                <input type="password" id="adminPassword" placeholder="أدخل كلمة المرور للتحكم بالصفحة">
+                <div id="loginError" class="error-text"></div>
+            </div>
+            <button class="btn btn-primary btn-full" onclick="loginAdmin()">دخول</button>
+        </div>
+    </div>
+
+    <!-- نافذة الشراء والتوصيل عبر الواتساب -->
+    <div class="modal" id="buyModal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeBuyModal()">&times;</span>
+            <h3><i class="fa-solid fa-truck-ramp-box"></i> طلب شراء وتوصيل المنتج</h3>
+            <div id="buyProductInfo"></div>
+            <hr style="margin: 15px 0;">
+            <form onsubmit="confirmOrder(event)">
+                <div class="form-group">
+                    <label>اسمك الكامل <span class="required">*</span></label>
+                    <input type="text" id="buyerName" required placeholder="أكتب أسمك الرباعي">
+                </div>
+                <div class="form-group">
+                    <label>رقم هاتفك للتواصل <span class="required">*</span></label>
+                    <input type="tel" id="buyerPhone" required placeholder="رقم هاتف(المشتري)">
+                </div>
+                <div class="form-group">
+                    <label>عنوان التوصيل بالتفصيل <span class="required">*</span></label>
+                    <input type="text" id="buyerAddress" required placeholder="المدينة، الحي، الشارع...">
+                </div>
+                <div class="form-group">
+                    <label>ملاحظات إضافية للمشرف</label>
+                    <textarea id="buyerNotes" placeholder="أي ملاحظة بخصوص التوصيل أو موعد الاستلام..."></textarea>
+                </div>
+                <button type="submit" class="btn btn-success btn-full"><i class="fa-brands fa-whatsapp"></i> إرسال الطلب للمشرف عبر الواتساب</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- الفوتر (أسفل الموقع) -->
+    <footer>
+        <p>© 2026 موقع بيع بالإسلام | بإشراف وإدارة كاملة وتوصيل موثوق</p>
+        <p><small>ضوابطنا: الأمانة في الوصف، الصدق في التعامل، وخلو المعاملات من الغش والربا.</small></p>
+    </footer>
+
+    <!-- الجزء الخاص بالجافا سكريبت مدمج هنا مباشرة لضمان العمل التام -->
+    <script>
+        // المشرف ورقم الواتساب
+        const ADMIN_PASSWORD = "khalid"; // كلمة مرور المشرف (يمكنك تغييرها)
+        const ADMIN_WHATSAPP = "967776024595"; // ضَع رقم واتساب الخاص بك هنا (مع رمز الدولة وبدون +)
+        let currentSelectedProduct = null;
+
+        // المنتجات الافتراضية
+        const defaultProducts = [
+            {
+                id: "1",
+                title: "تمر عجوة المدينة المنورة فاخر",
+                desc: "تمر عجوة المدينة الأصلي طبيعي 100%، تم قطفه وتعبئته بعناية في علب مغلقة بإحكام.",
+                price: 80,
+                category: "تمور وأغذية حلال",
+                image: "https://images.unsplash.com/photo-1569529465841-dfedd87500f7?auto=format&fit=crop&w=400&q=80",
+                seller: "المشرف (أبا سليمان السلفي)",
+                phone: ADMIN_WHATSAPP,
+                approved: true,
+                isAdmin: true
+            },
+            {
+                id: "2",
+                title: "مصحف المدينة النبوية - مجمع الملك فهد",
+                desc: "طبعة مجمع الملك فهد لطباعة المصحف الشريف، حجم متوسط تجليد فاخر.",
+                price: 45,
+                category: "كتب ومصاحف",
+                image: "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=400&q=80",
+                seller: "المشرف (أبا سليمان السلفي)",
+                phone: ADMIN_WHATSAPP,
+                approved: true,
+                isAdmin: true
+            }
+        ];
+
+        // جلب المنتجات المخزنة
+        let products = JSON.parse(localStorage.getItem('islamic_market_products'));
+        if (!products) {
+            products = defaultProducts;
+            localStorage.setItem('islamic_market_products', JSON.stringify(products));
+        }
+
+        document.addEventListener("DOMContentLoaded", () => {
+            renderProducts();
+            updateStats();
+        });
+
+        function showSection(sectionId) {
+            document.querySelectorAll("main > section").forEach(section => {
+                section.classList.remove("active-section");
+                section.classList.add("hidden-section");
+            });
+            const target = document.getElementById(sectionId);
+            target.classList.remove("hidden-section");
+            target.classList.add("active-section");
+
+            // تحديث الأزرار النشطة
+            document.querySelectorAll(".nav-links a").forEach(a => a.classList.remove("active"));
+            if (sectionId === 'home-section') document.getElementById("nav-home").classList.add("active");
+            if (sectionId === 'add-product-section') document.getElementById("nav-add").classList.add("active");
+            if (sectionId === 'admin-section') document.getElementById("nav-admin").classList.add("active");
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById("productsGrid");
+            grid.innerHTML = "";
+
+            const approvedProducts = products.filter(p => p.approved);
+
+            if (approvedProducts.length === 0) {
+                grid.innerHTML = `<p style="text-align:center; grid-column: 1/-1; padding: 40px; color: #777;">لا توجد منتجات معروضة حالياً.</p>`;
+                return;
+            }
+
+            approvedProducts.forEach(p => {
+                const fallbackImg = "https://images.unsplash.com/photo-1542838132-92c53300491e?auto=format&fit=crop&w=400&q=80";
+                const imgUrl = p.image || fallbackImg;
+                
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.innerHTML = `
+                    <img src="${imgUrl}" class="product-img" alt="${p.title}" onerror="this.src='${fallbackImg}'">
+                    <div class="product-info">
+                        <span class="badge-tag"><i class="fa-solid fa-tag"></i> ${p.category}</span>
+                        <h4 class="product-title">${p.title}</h4>
+                        <p class="product-desc">${p.desc}</p>
+                        <div class="seller-info"><i class="fa-solid fa-user"></i> البائع: ${p.seller}</div>
+                        <div class="product-meta">
+                            <span class="price">${p.price} ر.س</span>
+                            <button class="btn btn-success btn-sm" onclick="openBuyModal('${p.id}')">
+                                <i class="fa-brands fa-whatsapp"></i> شراء وتوصيل
+                            </button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function filterProducts() {
+            const searchText = document.getElementById("searchInput").value.toLowerCase();
+            const selectedCat = document.getElementById("categoryFilter").value;
+
+            const cards = document.querySelectorAll("#productsGrid .product-card");
+            
+            let cardIndex = 0;
+            products.forEach((p) => {
+                if (!p.approved) return;
+                const card = cards[cardIndex];
+                if (!card) return;
+
+                const matchesSearch = p.title.toLowerCase().includes(searchText) || p.desc.toLowerCase().includes(searchText);
+                const matchesCategory = selectedCat === "الكل" || p.category === selectedCat;
+
+                if (matchesSearch && matchesCategory) {
+                    card.style.display = "flex";
+                } else {
+                    card.style.display = "none";
+                }
+                cardIndex++;
+            });
+        }
+
+        function submitProduct(e) {
+            e.preventDefault();
+            const title = document.getElementById("pTitle").value;
+            const price = parseFloat(document.getElementById("pPrice").value);
+            const category = document.getElementById("pCategory").value;
+            const image = document.getElementById("pImage").value;
+            const desc = document.getElementById("pDesc").value;
+            const seller = document.getElementById("pSeller").value;
+            const phone = document.getElementById("pPhone").value;
+
+            const newProduct = {
+                id: Date.now().toString(),
+                title,
+                price,
+                category,
+                image,
+                desc,
+                seller,
+                phone,
+                approved: false,
+                isAdmin: false
+            };
+
+            products.push(newProduct);
+            localStorage.setItem('islamic_market_products', JSON.stringify(products));
+
+            alert("تم إرسال منتجك بنجاح! هو الآن قيد المراجعة من قبل المشرف ولن يُنشر إلا بعد الموافقة.");
+            document.getElementById("productForm").reset();
+            showSection("home-section");
+            renderProducts();
+            updateStats();
+        }
+
+        function adminAddProduct(e) {
+            e.preventDefault();
+            const title = document.getElementById("apTitle").value;
+            const price = parseFloat(document.getElementById("apPrice").value);
+            const category = document.getElementById("apCategory").value;
+            const image = document.getElementById("apImage").value;
+            const desc = document.getElementById("apDesc").value;
+
+            const newProduct = {
+                id: Date.now().toString(),
+                title,
+                price,
+                category,
+                image,
+                desc,
+                seller: "المشرف (أبا سليمان السلفي)",
+                phone: ADMIN_WHATSAPP,
+                approved: true,
+                isAdmin: true
+            };
+
+            products.push(newProduct);
+            localStorage.setItem('islamic_market_products', JSON.stringify(products));
+
+            alert("تم نشر منتجك مباشرة بنجاح!");
+            document.getElementById("adminProductForm").reset();
+            renderProducts();
+            updateStats();
+            renderPendingProducts();
+        }
+
+        function openAdminModal() {
+            if (sessionStorage.getItem("admin_logged_in") === "true") {
+                showSection("admin-section");
+                renderPendingProducts();
+                updateStats();
+            } else {
+                document.getElementById("adminLoginModal").style.display = "flex";
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById("adminLoginModal").style.display = "none";
+        }
+
+        function loginAdmin() {
+            const pass = document.getElementById("adminPassword").value;
+            const error = document.getElementById("loginError");
+            if (pass === ADMIN_PASSWORD) {
+                sessionStorage.setItem("admin_logged_in", "true");
+                closeAdminModal();
+                showSection("admin-section");
+                renderPendingProducts();
+                updateStats();
+                error.textContent = "";
+                document.getElementById("adminPassword").value = "";
+            } else {
+                error.textContent = "كلمة المرور خاطئة! يرجى المحاولة مجدداً.";
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem("admin_logged_in");
+            showSection("home-section");
+        }
+
+        function updateStats() {
+            document.getElementById("statApproved").textContent = products.filter(p => p.approved).length;
+            document.getElementById("statPending").textContent = products.filter(p => !p.approved).length;
+        }
+
+        function renderPendingProducts() {
+            const grid = document.getElementById("pendingProductsGrid");
+            grid.innerHTML = "";
+
+            const pending = products.filter(p => !p.approved);
+
+            if (pending.length === 0) {
+                grid.innerHTML = `<p style="text-align:center; grid-column: 1/-1; padding: 20px; color: #777;">لا توجد منتجات بانتظار المراجعة حالياً.</p>`;
+                return;
+            }
+
+            pending.forEach(p => {
+                const card = document.createElement("div");
+                card.className = "product-card";
+                card.style.border = "1px solid #FFB300";
+                card.innerHTML = `
+                    <div class="product-info">
+                        <span class="badge-tag" style="background-color:#FFF8E1; color:#B78103;"><i class="fa-solid fa-clock"></i> قيد المراجعة</span>
+                        <h4 class="product-title">${p.title}</h4>
+                        <p><strong>القسم:</strong> ${p.category} | <strong>السعر:</strong> ${p.price} ر.س</p>
+                        <p class="product-desc">${p.desc}</p>
+                        <p><small><strong>البائع:</strong> ${p.seller} (${p.phone})</small></p>
+                        <div style="display:flex; gap:10px; margin-top:10px;">
+                            <button class="btn btn-success btn-sm btn-full" onclick="approveProduct('${p.id}')"><i class="fa-solid fa-check"></i> موافقة ونشر</button>
+                            <button class="btn btn-danger btn-sm btn-full" onclick="deleteProduct('${p.id}')"><i class="fa-solid fa-trash"></i> رفض وحذف</button>
+                        </div>
+                    </div>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function approveProduct(id) {
+            const p = products.find(prod => prod.id === id);
+            if (p) {
+                p.approved = true;
+                localStorage.setItem('islamic_market_products', JSON.stringify(products));
+                alert("تمت الموافقة ونشر المنتج على الموقع!");
+                renderProducts();
+                renderPendingProducts();
+                updateStats();
+            }
+        }
+
+        function deleteProduct(id) {
+            if (confirm("هل أنت متأكد من حذف/رفض هذا المنتج؟")) {
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('islamic_market_products', JSON.stringify(products));
+                renderProducts();
+                renderPendingProducts();
+                updateStats();
+            }
+        }
+
+        function openBuyModal(productId) {
+            currentSelectedProduct = products.find(p => p.id === productId);
+            if (!currentSelectedProduct) return;
+
+            const infoDiv = document.getElementById("buyProductInfo");
+            infoDiv.innerHTML = `
+                <h4 style="color:var(--primary-color); margin-bottom:5px;">${currentSelectedProduct.title}</h4>
+                <p><strong>السعر:</strong> ${currentSelectedProduct.price} ر.س</p>
+                <p><strong>البائع:</strong> ${currentSelectedProduct.seller}</p>
+                <p style="font-size:0.85rem; color:#666;">التوصيل سيتم عبر مشرف الموقع مباشرة للتأكد من الأمان.</p>
+            `;
+            document.getElementById("buyModal").style.display = "flex";
+        }
+
+        function closeBuyModal() {
+            document.getElementById("buyModal").style.display = "none";
+        }
+
+        function confirmOrder(e) {
+            e.preventDefault();
+            const name = document.getElementById("buyerName").value;
+            const phone = document.getElementById("buyerPhone").value;
+            const address = document.getElementById("buyerAddress").value;
+            const notes = document.getElementById("buyerNotes").value || "لا توجد ملاحظات";
+
+            const message = `السلام عليكم ورحمة الله وبركاته،\nأريد طلب شراء منتج من موقع "بيع بالإسلام":\n*المنتج:* ${currentSelectedProduct.title}\n*السعر:* ${currentSelectedProduct.price} ر.س\n*اسم المشتري:* ${name}\n*رقم التواصل:* ${phone}\n*عنوان التوصيل:* ${address}\n*ملاحظات:* ${notes}\n\nيرجى التواصل لتأكيد الطلب والتوصيل.`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${ADMIN_WHATSAPP}?text=${encodedMessage}`;
+            window.open(whatsappUrl, "_blank");
+
+            closeBuyModal();
+            alert("تم تجهيز الطلب! سيتم فتح تطبيق واتساب للتواصل المباشر مع المشرف لإتمام التوصيل.");
+        }
+    </script>
+</body>
+</html>
